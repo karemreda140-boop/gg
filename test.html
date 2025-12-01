@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Urban Tees - متجر تيشرتات</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+          sans-serif;
+        background: linear-gradient(
+          135deg,
+          #ffffff 0%,
+          #f5f5f5 60%,
+          #e8f0ff 100%
+        );
+        color: #222;
+        line-height: 1.6;
+      }
+
+      header {
+        background-color: #ffffff;
+        border-bottom: 1px solid #e0e0e0;
+        position: sticky;
+        top: 0;
+        z-index: 10;
+      }
+
+      .container {
+        width: 100%;
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 0 1rem;
+      }
+
+      .nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0.75rem 0;
+      }
+
+      .logo {
+        font-weight: 800;
+        font-size: 1.4rem;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        color: #222;
+      }
+
+      .logo span {
+        color: #1976d2;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 1.5rem;
+        font-size: 0.95rem;
+      }
+
+      .nav-links a {
+        text-decoration: none;
+        color: #444;
+      }
+
+      .nav-links a:hover {
+        color: #1976d2;
+      }
+
+      .hero {
+        padding: 3rem 0 2.5rem;
+      }
+
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1.4fr 1fr;
+        gap: 2rem;
+        align-items: center;
+      }
+
+      .hero-title {
+        font-size: 2.4rem;
+        font-weight: 800;
+        margin-bottom: 0.75rem;
+      }
+
+      .hero-title span {
+        color: #1976d2;
+      }
+
+      .hero-subtitle {
+        font-size: 1rem;
+        color: #555;
+        margin-bottom: 1.5rem;
+      }
+
+      .hero-kpis {
+        display: flex;
+        gap: 1.5rem;
+        margin-bottom: 1.5rem;
+        flex-wrap: wrap;
+      }
+
+      .kpi {
+        background-color: #fff;
+        padding: 0.6rem 0.9rem;
+        border-radius: 0.5rem;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.04);
+        font-size: 0.9rem;
+      }
+
+      .kpi strong {
+        display: block;
+        font-size: 1.1rem;
+      }
+
+      .btn-primary,
+      .btn-secondary {
+        display: inline-block;
+        padding: 0.7rem 1.2rem;
+        border-radius: 999px;
+        border: none;
+        font-size: 0.95rem;
+        cursor: pointer;
+        text-decoration: none;
+        transition: transform 0.15s ease, box-shadow 0.15s ease,
+          background-color 0.15s ease, color 0.15s ease;
+      }
+
+      .btn-primary {
+        background-color: #1976d2;
+        color: #fff;
+        box-shadow: 0 6px 16px rgba(25, 118, 210, 0.35);
+        margin-inline-end: 0.5rem;
+      }
+
+      .btn-primary:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 10px 22px rgba(25, 118, 210, 0.4);
+      }
+
+      .btn-secondary {
+        background-color: transparent;
+        color: #1976d2;
+        border: 1px solid #1976d2;
+      }
+
+      .btn-secondary:hover {
+        background-color: #1976d2;
+        color: #fff;
+      }
+
+      .hero-banner {
+        background-color: #ffffffcc;
+        border-radius: 1.25rem;
+        padding: 1.75rem 1.5rem;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
+        text-align: center;
+      }
+
+      .hero-tagline {
+        font-size: 1rem;
+        margin-bottom: 0.75rem;
+      }
+
+      .hero-highlight {
+        display: inline-block;
+        padding: 0.25rem 0.7rem;
+        border-radius: 999px;
+        font-size: 0.8rem;
+        background-color: #e3f2fd;
+        color: #0d47a1;
+        margin-bottom: 0.75rem;
+      }
+
+      .hero-banner img {
+        width: 90%;
+        border-radius: 1rem;
+        margin-top: 0.5rem;
+      }
+
+      section {
+        padding: 2.5rem 0;
+      }
+
+      .section-title {
+        font-size: 1.4rem;
+        margin-bottom: 0.5rem;
+      }
+
+      .section-subtitle {
+        color: #666;
+        font-size: 0.95rem;
+        margin-bottom: 1.5rem;
+      }
+
+      .product-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1.25rem;
+      }
+
+      .product-card {
+        background-color: #fff;
+        border-radius: 1rem;
+        padding: 0.9rem;
+        box-shadow: 0 8px 18px rgba(0, 0, 0, 0.04);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      .product-image {
+        background: linear-gradient(135deg, #e3f2fd, #f3e5f5);
+        border-radius: 0.8rem;
+        height: 160px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.9rem;
+        color: #0d47a1;
+        margin-bottom: 0.75rem;
+      }
+
+      .product-name {
+        font-size: 1rem;
+        font-weight: 600;
+        margin-bottom: 0.25rem;
+      }
+
+      .product-meta {
+        font-size: 0.8rem;
+        color: #777;
+        margin-bottom: 0.5rem;
+      }
+
+      .product-bottom {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-top: 0.4rem;
+      }
+
+      .price {
+        font-weight: 700;
+        color: #1976d2;
+      }
+
+      .badge {
+        background-color: #fff3cd;
+        color: #856404;
+        border-radius: 999px;
+        font-size: 0.75rem;
+        padding: 0.2rem 0.6rem;
+      }
+
+      .benefits {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1rem;
+      }
+
+      .benefit {
+        background-color: #ffffffaa;
+        padding: 0.9rem;
+        border-radius: 0.9rem;
+        border: 1px dashed #bbdefb;
+        font-size: 0.9rem;
+      }
+
+      footer {
+        padding: 1.5rem 0 2rem;
+        font-size: 0.85rem;
+        color: #777;
+        text-align: center;
+      }
+
+      @media (max-width: 900px) {
+        .hero-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .product-grid,
+        .benefits {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 600px) {
+        .nav {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 0.5rem;
+        }
+
+        .product-grid,
+        .benefits {
+          grid-template-columns: 1fr;
+        }
+
+        .hero-title {
+          font-size: 1.8rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="container nav">
+        <div class="logo">Urban<span>Tees</span></div>
+        <nav class="nav-links">
+          <a href="#products">المنتجات</a>
+          <a href="#benefits">مميزاتنا</a>
+          <a href="#contact">تواصل</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="container hero-grid">
+          <div>
+            <h1 class="hero-title">
+              اطلق براند <span>التيشرتات</span> بتاعك أونلاين
+            </h1>
+            <p class="hero-subtitle">
+              متجر جاهز يعرض التيشرتات بتاعتك بجودة عالية، عشان تزيد المبيعات
+              وتظهر قدام العملاء بشكل بروفيشنال.
+            </p>
+            <div class="hero-kpis">
+              <div class="kpi">
+                <strong>+120</strong>
+                تصميم تيشرت جاهز للعرض
+              </div>
+              <div class="kpi">
+                <strong>48 ساعة</strong>
+                تجهيز الأوردر وشحنه
+              </div>
+              <div class="kpi">
+                <strong>+4.8</strong>
+                تقييم متوسط من العملاء
+              </div>
+            </div>
+            <div>
+              <a href="#products" class="btn-primary">ابدأ التصفح الآن</a>
+              <a href="#contact" class="btn-secondary">احجز مكالمة مبيعات</a>
+            </div>
+          </div>
+          <aside class="hero-banner">
+            <div class="hero-highlight">لوحة عرض براند الملابس</div>
+            <p class="hero-tagline">
+              جرّب شكل الكتالوج قبل ما تطلق المتجر الحقيقي.
+            </p>
+            <div class="product-image">معاينة تيشرتات براند UrbanTees</div>
+          </aside>
+        </div>
+      </section>
+
+      <section id="products">
+        <div class="container">
+          <h2 class="section-title">أفضل التيشرتات مبيعاً</h2>
+          <p class="section-subtitle">
+            جزء بسيط من الكوليكشن عشان توضح شكل كروت المنتجات في المتجر.
+          </p>
+          <div class="product-grid">
+            <article class="product-card">
+              <div class="product-image">تيشرت Basic أبيض</div>
+              <h3 class="product-name">Basic White Tee</h3>
+              <p class="product-meta">قماش قطن 100٪ · مقاسات من S لـ XXL</p>
+              <div class="product-bottom">
+                <span class="price">249 ج.م</span>
+                <span class="badge">الأكثر مبيعاً</span>
+              </div>
+            </article>
+
+            <article class="product-card">
+              <div class="product-image">تيشرت Oversized أسود</div>
+              <h3 class="product-name">Oversized Black Tee</h3>
+              <p class="product-meta">قصّة واسعة · مناسب للشارع والچيم</p>
+              <div class="product-bottom">
+                <span class="price">299 ج.م</span>
+                <span class="badge">متبقي كميات قليلة</span>
+              </div>
+            </article>
+
+            <article class="product-card">
+              <div class="product-image">تيشرت Graphic مطبوع</div>
+              <h3 class="product-name">Graphic Print Tee</h3>
+              <p class="product-meta">طباعة مقاومة للغسيل · تصميم براندك</p>
+              <div class="product-bottom">
+                <span class="price">329 ج.م</span>
+                <span class="badge">إصدار محدود</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="benefits">
+        <div class="container">
+          <h2 class="section-title">ليه المتجر ده يبيع أكتر؟</h2>
+          <p class="section-subtitle">
+            شوية نقاط value واضحة بتخلي تجربة الشراء أسهل وأسرع للعميل.
+          </p>
+          <div class="benefits">
+            <div class="benefit">
+              صور منتجات نظيفة بخلفية بسيطة توضح التفاصيل.
+            </div>
+            <div class="benefit">سعر واضح وبجانبُه Badge يوضح حالة المنتج.</div>
+            <div class="benefit">
+              Layout من ٣ أعمدة يعرض منتجات كتير بدون زحمة.
+            </div>
+            <div class="benefit">
+              Call To Action واضح في القسم الأول للصفحة.
+            </div>
+            <div class="benefit">أرقام KPIs في الهيدر تبني ثقة سريعة.</div>
+            <div class="benefit">
+              تصميم فاتح ومريح للعين يدعم الـ brand trust.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact">
+        <div class="container">
+          <h2 class="section-title">جاهز تطلق براند التيشرتات بتاعك؟</h2>
+          <p class="section-subtitle">
+            ابعت لنا على البريد التجريبي عشان نساعدك تبني المتجر الحقيقي.
+          </p>
+          <p>email@example.com</p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container">
+        © 2025 UrbanTees Demo Store – صفحة واجهة تجريبية لمتجر تيشرتات.
+      </div>
+    </footer>
+  </body>
+</html>
